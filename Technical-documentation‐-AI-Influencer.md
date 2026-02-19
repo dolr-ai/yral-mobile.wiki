@@ -1,33 +1,43 @@
-Design - https://www.figma.com/design/f4Qen1JzNK1budoKSQ4YlQ/AI-influencer-chatbot?node-id=20-1105&p=f&m=dev
+# AI Influencer Chatbot
 
-Dividing this feature in three parts for better understanding and tracking
+**Design:** [Figma](https://www.figma.com/design/f4Qen1JzNK1budoKSQ4YlQ/AI-influencer-chatbot?node-id=20-1105&p=f&m=dev)
 
-Create a new influencer & switch profile
+---
 
-Chat with influencers
+## Overview
 
-Discover influencers
+This feature is divided into three parts:
 
-Create a new influencer & switch profile
+1. Create a new influencer & switch profile
+2. Chat with influencers
+3. Discover influencers
 
-Here are the attached links for this part.
+---
 
-https://docs.google.com/document/d/1oVBXDoh1s3IA2Aa7Tjp3duMM5dhVbZ7x5iZpPum1C-w/edit?tab=t.n0g5y51bcm5k
+## 1. Create a New Influencer & Switch Profile
 
-https://chat.yral.com/staging/docs
+**References:**
+- [PRD / Spec Doc](https://docs.google.com/document/d/1oVBXDoh1s3IA2Aa7Tjp3duMM5dhVbZ7x5iZpPum1C-w/edit?tab=t.n0g5y51bcm5k)
+- [Staging API Docs](https://chat.yral.com/staging/docs)
+- [Video Generation API](https://offchain.yral.com/swagger-ui/#/VideoGen%20V2)
 
-Video generation - https://offchain.yral.com/swagger-ui/#/VideoGen%20V2
+> **Note:** Joel will update this section with the profile creation doc.
 
-Joel will update this section with profile creation doc.
+---
 
-Chat with influencers
+## 2. Chat with Influencers
 
-Conversation screen UI/UX changes are pretty straightforward and requires only app side change.
+Conversation screen UI/UX changes are app-side only.
 
-Listing down API & web socket for inbox screen:
+### APIs & WebSockets
 
-GET conversations
+#### `GET /conversations`
 
+Returns a list of conversations for the inbox screen.
+
+<details>
+<summary>Sample Response</summary>
+```json
 {
   "conversations": [
     {
@@ -75,119 +85,80 @@ GET conversations
         "token_count": 8,
         "created_at": "2026-01-22T10:30:00Z"
       }
-    },
-    {
-      "id": "conv_77c2e1",
-      "sender": {
-        "display_name": "Team YRAL",
-        "profile_image_url": "https://cdn.example.com/profiles/team-yral.png",
-        "is_online": false,
-        "is_typing": false
-      },
-      "unread_count": 1,
-      "last_message": {
-        "id": "msg_703",
-        "status": "delivered",
-        "conversation_id": "conv_77c2e1",
-        "role": "sender",
-        "content": "How can we help you?",
-        "message_type": "text",
-        "media_urls": [],
-        "audio_url": null,
-        "audio_duration_seconds": null,
-        "token_count": 5,
-        "created_at": "2026-01-22T06:30:00Z"
-      }
-    },
-    {
-      "id": "conv_55d901",
-      "sender": {
-        "display_name": "Dr. Aryan",
-        "profile_image_url": "https://cdn.example.com/profiles/aryan.jpg",
-        "is_online": false,
-        "is_typing": false
-      },
-      "unread_count": 0,
-      "last_message": {
-        "id": "msg_704",
-        "status": "read",
-        "conversation_id": "conv_55d901",
-        "role": "sender",
-        "content": "Can you suggest me some medi...",
-        "message_type": "text",
-        "media_urls": [],
-        "audio_url": null,
-        "audio_duration_seconds": null,
-        "token_count": 6,
-        "created_at": "2026-01-21T18:20:00Z"
-      }
-    },
-    {
-      "id": "conv_0c8b4a",
-      "sender": {
-        "display_name": "Inaya Verma",
-        "profile_image_url": "https://cdn.example.com/profiles/inaya.jpg",
-        "is_online": false,
-        "is_typing": false
-      },
-      "unread_count": 0,
-      "last_message": {
-        "id": "msg_705",
-        "status": "read",
-        "conversation_id": "conv_0c8b4a",
-        "role": "sender",
-        "content": "How did your event go?",
-        "message_type": "text",
-        "media_urls": [],
-        "audio_url": null,
-        "audio_duration_seconds": null,
-        "token_count": 5,
-        "created_at": "2026-01-21T16:05:00Z"
-      }
     }
   ]
 }
+```
 
-Web socket to update conversations real time on inbox screen
+</details>
 
+---
+
+#### WebSocket — Inbox Real-Time Updates
+
+Pushes conversation updates in real time to the inbox screen.
+
+<details>
+<summary>Sample Payload</summary>
+```json
 {
-      "id": "conv_0c8b4a",
-      "sender": {
-        "display_name": "Inaya Verma",
-        "profile_image_url": "https://cdn.example.com/profiles/inaya.jpg",
-        "is_online": false,
-        "is_typing": false
-      },
-      "unread_count": 0,
-      "last_message": {
-        "id": "msg_705",
-        "status": "read",
-        "conversation_id": "conv_0c8b4a",
-        "role": "sender",
-        "content": "How did your event go?",
-        "message_type": "text",
-        "media_urls": [],
-        "audio_url": null,
-        "audio_duration_seconds": null,
-        "token_count": 5,
-        "created_at": "2026-01-21T16:05:00Z"
-      }
-    }
+  "id": "conv_0c8b4a",
+  "sender": {
+    "display_name": "Inaya Verma",
+    "profile_image_url": "https://cdn.example.com/profiles/inaya.jpg",
+    "is_online": false,
+    "is_typing": false
+  },
+  "unread_count": 0,
+  "last_message": {
+    "id": "msg_705",
+    "status": "read",
+    "conversation_id": "conv_0c8b4a",
+    "role": "sender",
+    "content": "How did your event go?",
+    "message_type": "text",
+    "media_urls": [],
+    "audio_url": null,
+    "audio_duration_seconds": null,
+    "token_count": 5,
+    "created_at": "2026-01-21T16:05:00Z"
+  }
+}
+```
 
-POST update_status (this will be called on opening conversation to mark message as read
+</details>
 
-Sample request
+---
+
+#### `POST /update_status`
+
+Called when opening a conversation to mark messages as read.
+
+<details>
+<summary>Sample Request</summary>
+```json
 {
   "conversation_id": "conv_9f3a2b",
   "read_at": "2026-01-22T13:25:00Z"
 }
+```
 
-Discover influencers
+</details>
 
-Need an API to fetch list of influencers with their last uploaded video details. Order in which influencers is to be shown can be found in the PRD and please connect with Harshita for more clarification.
+---
 
-// existing models
+## 3. Discover Influencers
 
+### Requirements
+
+- API to fetch list of influencers with their last uploaded video details.
+- Ordering logic is defined in the PRD — contact **Harshita** for clarification.
+- API to fetch a feed containing **only AI influencer** videos, using the existing feed schema.
+
+### Data Models
+
+#### `Influencer`
+```kotlin
 data class Influencer(
     val id: String,
     val name: String,
@@ -199,7 +170,10 @@ data class Influencer(
     val createdAt: String,
     val conversationCount: Int?,
 )
+```
 
+#### `FeedDetails`
+```kotlin
 data class FeedDetails(
     val postID: String,
     val videoID: String,
@@ -226,8 +200,6 @@ data class FeedDetails(
         const val NSFW_PROBABILITY = 0.4
     }
 }
+```
 
-// We can club them and send an array of influencers for app to consume
-
-
-Need an API to fetch feed which only have AI influencers, please use the existing schema that we use for feed currently.
+> **Note:** `Influencer` and `FeedDetails` can be clubbed and returned as an array for the app to consume.
